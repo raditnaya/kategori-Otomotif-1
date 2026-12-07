@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Katalog kendaraan AutoPrime — filter mobil dan motor baru maupun bekas berdasarkan merek, transmisi, dan rentang harga." />
+    <title>Katalog Kendaraan — AutoPrime Dealer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ================= HEADER / NAVBAR ================= -->
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="logo">
+          <span class="logo-mark" aria-hidden="true">A</span>
+          <span class="logo-text">Auto<strong>Prime</strong></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog</a></li>
+            <li><a href="kredit.html">Simulasi Kredit</a></li>
+            <li><a href="test-drive.html">Test Drive</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="kontak.html" class="btn btn-primary nav-cta">Minta Penawaran</a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= PAGE HEAD ================= -->
+      <section class="page-head">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>Katalog</span></nav>
+          <h1>Katalog Kendaraan</h1>
+          <p>Temukan mobil dan motor baru maupun bekas sesuai kebutuhan dan budget Anda. Gunakan filter di samping untuk mempersempit pilihan unit.</p>
+        </div>
+      </section>
+
+      <!-- ================= KATALOG ================= -->
+      <section class="section">
+        <div class="container catalog-layout">
+          <!-- ---------- SIDEBAR FILTER ---------- -->
+          <aside class="filters" aria-label="Filter kendaraan">
+            <div class="filters-head">
+              <h2>Filter Unit</h2>
+              <button type="button" class="filters-reset" id="resetFilter">Reset</button>
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-title">Kategori</h3>
+              <label class="check"><input type="radio" name="kategori" value="Semua" checked /> Semua</label>
+              <label class="check"><input type="radio" name="kategori" value="Mobil" /> Mobil</label>
+              <label class="check"><input type="radio" name="kategori" value="Motor" /> Motor</label>
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-title">Kondisi</h3>
+              <label class="check"><input type="radio" name="kondisi" value="Semua" checked /> Semua</label>
+              <label class="check"><input type="radio" name="kondisi" value="Baru" /> Baru</label>
+              <label class="check"><input type="radio" name="kondisi" value="Bekas" /> Bekas</label>
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-title">Merek</h3>
+              <div id="brandFilters"></div>
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-title">Transmisi</h3>
+              <label class="check"><input type="radio" name="transmisi" value="Semua" checked /> Semua</label>
+              <label class="check"><input type="radio" name="transmisi" value="Manual" /> Manual</label>
+              <label class="check"><input type="radio" name="transmisi" value="Matik" /> Matik</label>
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-title">Harga Maksimal</h3>
+              <input type="range" id="priceRange" min="20000000" max="600000000" step="5000000" value="600000000" aria-label="Harga maksimal" />
+              <div class="range-labels">
+                <span>Rp 20 jt</span>
+                <span id="priceValue">Rp 600 jt</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- ---------- GRID DIREKTORI ---------- -->
+          <div class="catalog-main">
+            <div class="catalog-toolbar">
+              <p class="result-count">Menampilkan <strong id="resultCount">0</strong> unit</p>
+              <div class="field field--inline">
+                <label for="sortBy">Urutkan</label>
+                <select id="sortBy">
+                  <option value="default">Paling Sesuai</option>
+                  <option value="termurah">Harga Terendah</option>
+                  <option value="termahal">Harga Tertinggi</option>
+                  <option value="terbaru">Tahun Terbaru</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-3" id="catalogGrid"></div>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <span class="logo-mark" aria-hidden="true">A</span>
+              <span class="logo-text">Auto<strong>Prime</strong></span>
+            </a>
+            <p class="footer-text">Dealer resmi mobil &amp; motor baru dan bekas. Melayani pembelian tunai, kredit, tukar tambah, dan test drive di seluruh cabang kami.</p>
+            <div class="socials">
+              <a href="#" aria-label="Instagram">IG</a>
+              <a href="#" aria-label="Facebook">FB</a>
+              <a href="#" aria-label="YouTube">YT</a>
+              <a href="#" aria-label="TikTok">TT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="katalog.html">Katalog Kendaraan</a></li>
+              <li><a href="kredit.html">Simulasi Kredit</a></li>
+              <li><a href="test-drive.html">Jadwal Test Drive</a></li>
+              <li><a href="kontak.html">Kontak &amp; Dealer</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Layanan</h4>
+            <ul>
+              <li><a href="kredit.html">Kredit &amp; Leasing</a></li>
+              <li><a href="kontak.html">Tukar Tambah</a></li>
+              <li><a href="kontak.html">Purna Jual</a></li>
+              <li><a href="kontak.html">Asuransi Kendaraan</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Jam Operasional</h4>
+            <ul class="hours">
+              <li><span>Senin – Jumat</span><strong>08.00 – 20.00</strong></li>
+              <li><span>Sabtu</span><strong>08.00 – 18.00</strong></li>
+              <li><span>Minggu</span><strong>09.00 – 16.00</strong></li>
+            </ul>
+            <p class="footer-contact">
+              Jl. Raya Automotive No. 88, Jakarta Selatan<br />
+              (021) 7500 1234
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 AutoPrime Dealer. Seluruh hak cipta dilindungi.</p>
+          <p>Syarat &amp; Ketentuan • Kebijakan Privasi</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

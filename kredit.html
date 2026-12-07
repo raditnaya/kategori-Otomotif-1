@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Simulasi kredit kendaraan AutoPrime — hitung angsuran per bulan, DP, dan total pembiayaan secara instan." />
+    <title>Simulasi Kredit — AutoPrime Dealer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ================= HEADER / NAVBAR ================= -->
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="logo">
+          <span class="logo-mark" aria-hidden="true">A</span>
+          <span class="logo-text">Auto<strong>Prime</strong></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog</a></li>
+            <li><a href="kredit.html">Simulasi Kredit</a></li>
+            <li><a href="test-drive.html">Test Drive</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="kontak.html" class="btn btn-primary nav-cta">Minta Penawaran</a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= PAGE HEAD ================= -->
+      <section class="page-head">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>Simulasi Kredit</span></nav>
+          <h1>Kalkulator &amp; Simulasi Kredit</h1>
+          <p>Hitung estimasi angsuran bulanan kendaraan impian Anda. Sesuaikan harga unit, uang muka, tenor, dan suku bunga untuk melihat hasilnya secara instan.</p>
+        </div>
+      </section>
+
+      <!-- ================= KALKULATOR ================= -->
+      <section class="section">
+        <div class="container credit-layout">
+          <!-- ---------- FORM KALKULATOR ---------- -->
+          <div class="panel">
+            <h2 class="panel-title">Data Simulasi</h2>
+            <p class="panel-sub">Semua perhitungan menggunakan metode bunga flat.</p>
+
+            <form id="creditForm" novalidate>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="hargaKendaraan">Harga Kendaraan (Rp)</label>
+                  <input type="number" id="hargaKendaraan" value="250000000" min="10000000" step="1000000" />
+                </div>
+
+                <div class="field field--full">
+                  <label for="dpPersen">Uang Muka / DP (%)</label>
+                  <input type="range" id="dpPersen" min="10" max="70" step="5" value="20" />
+                  <div class="range-labels">
+                    <span>10%</span>
+                    <span id="dpValue">20%</span>
+                    <span>70%</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="tenor">Tenor</label>
+                  <select id="tenor">
+                    <option value="12">12 Bulan</option>
+                    <option value="24">24 Bulan</option>
+                    <option value="36" selected>36 Bulan</option>
+                    <option value="48">48 Bulan</option>
+                    <option value="60">60 Bulan</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="sukuBunga">Suku Bunga (% / tahun)</label>
+                  <input type="number" id="sukuBunga" value="8" min="0" max="30" step="0.1" />
+                </div>
+              </div>
+            </form>
+
+            <div class="panel-note"><strong>Catatan:</strong> hasil simulasi bersifat estimasi dan dapat berbeda tergantung kebijakan leasing, asuransi, serta riwayat kredit Anda.</div>
+          </div>
+
+          <!-- ---------- KARTU HASIL ---------- -->
+          <aside class="result-card" aria-live="polite">
+            <h2 class="result-title">Estimasi Pembiayaan</h2>
+
+            <div class="result-highlight">
+              <span>Angsuran per Bulan</span>
+              <strong id="resAngsuran">Rp 0</strong>
+            </div>
+
+            <div class="result-row">
+              <span>Uang Muka (DP)</span>
+              <strong id="resDP">Rp 0</strong>
+            </div>
+            <div class="result-row">
+              <span>Pokok Pembiayaan</span>
+              <strong id="resPokok">Rp 0</strong>
+            </div>
+            <div class="result-row">
+              <span>Total Bunga</span>
+              <strong id="resBunga">Rp 0</strong>
+            </div>
+            <div class="result-row">
+              <span>Total Pembayaran</span>
+              <strong id="resTotal">Rp 0</strong>
+            </div>
+
+            <a href="#pengajuan" class="btn btn-primary btn-block result-cta">Ajukan Kredit Sekarang</a>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= SYARAT DOKUMEN + FORM PENGAJUAN ================= -->
+      <section class="section section--alt" id="pengajuan">
+        <div class="container split-layout">
+          <!-- ---------- SYARAT DOKUMEN ---------- -->
+          <div class="panel">
+            <h2 class="panel-title">Syarat Dokumen Pengajuan</h2>
+            <p class="panel-sub">Siapkan berkas berikut agar proses persetujuan berjalan lebih cepat.</p>
+
+            <ul class="check-list">
+              <li>KTP pemohon dan KTP pasangan (jika sudah menikah)</li>
+              <li>NPWP pribadi (wajib untuk pembiayaan di atas Rp 50 juta)</li>
+              <li>Slip gaji 3 bulan terakhir atau Surat Keterangan Penghasilan</li>
+              <li>Rekening koran / mutasi rekening 3 bulan terakhir</li>
+              <li>Kartu Keluarga (KK) dan akta nikah bila diperlukan</li>
+              <li>Bukti domisili seperti tagihan listrik atau PDAM</li>
+            </ul>
+
+            <div class="panel-note"><strong>Butuh bantuan?</strong> Hubungi tim kredit kami di <a href="kontak.html">halaman kontak</a> untuk pendampingan pengajuan.</div>
+          </div>
+
+          <!-- ---------- FORM PENGAJUAN CEPAT ---------- -->
+          <div class="panel">
+            <h2 class="panel-title">Formulir Pengajuan Cepat</h2>
+            <p class="panel-sub">Isi data singkat berikut, sales kami akan menghubungi Anda.</p>
+
+            <form data-validate novalidate>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="kNama">Nama Lengkap</label>
+                  <input type="text" id="kNama" name="nama" placeholder="Contoh: Budi Santoso" required />
+                </div>
+
+                <div class="field">
+                  <label for="kWa">No. WhatsApp</label>
+                  <input type="tel" id="kWa" name="wa" data-type="wa" placeholder="081234567890" required />
+                </div>
+
+                <div class="field">
+                  <label for="kEmail">Email</label>
+                  <input type="email" id="kEmail" name="email" placeholder="nama@email.com" required />
+                </div>
+
+                <div class="field field--full">
+                  <label for="kUnit">Unit yang Diinginkan</label>
+                  <select id="kUnit" name="unit" required>
+                    <option value="">— Pilih unit kendaraan —</option>
+                    <option>Toyota Avanza 1.5 G (2024)</option>
+                    <option>Honda HR-V 1.5 SE (2024)</option>
+                    <option>Yamaha NMAX 155 (2024)</option>
+                    <option>Toyota Kijang Innova Zenix (2023)</option>
+                    <option>Mitsubishi Xpander Ultimate (2024)</option>
+                    <option>Honda Vario 160 CBS (2024)</option>
+                    <option>Yamaha Fazzio (2024)</option>
+                    <option>Suzuki Ertiga GX (2024)</option>
+                    <option>Kawasaki Ninja 250 (2021)</option>
+                    <option>Honda BeAT CBS (2024)</option>
+                    <option>Toyota Rush 1.5 G (2021)</option>
+                    <option>Mitsubishi Pajero Sport Dakar (2020)</option>
+                    <option>Yamaha Mio (2024)</option>
+                    <option>Toyota Agya 1.0 G (2024)</option>
+                    <option>Yamaha XSR 155 (2022)</option>
+                  </select>
+                </div>
+
+                <div class="field field--full">
+                  <button type="submit" class="btn btn-primary btn-block">Kirim Pengajuan</button>
+                </div>
+              </div>
+              <p class="form-message" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <span class="logo-mark" aria-hidden="true">A</span>
+              <span class="logo-text">Auto<strong>Prime</strong></span>
+            </a>
+            <p class="footer-text">Dealer resmi mobil &amp; motor baru dan bekas. Melayani pembelian tunai, kredit, tukar tambah, dan test drive di seluruh cabang kami.</p>
+            <div class="socials">
+              <a href="#" aria-label="Instagram">IG</a>
+              <a href="#" aria-label="Facebook">FB</a>
+              <a href="#" aria-label="YouTube">YT</a>
+              <a href="#" aria-label="TikTok">TT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="katalog.html">Katalog Kendaraan</a></li>
+              <li><a href="kredit.html">Simulasi Kredit</a></li>
+              <li><a href="test-drive.html">Jadwal Test Drive</a></li>
+              <li><a href="kontak.html">Kontak &amp; Dealer</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Layanan</h4>
+            <ul>
+              <li><a href="kredit.html">Kredit &amp; Leasing</a></li>
+              <li><a href="kontak.html">Tukar Tambah</a></li>
+              <li><a href="kontak.html">Purna Jual</a></li>
+              <li><a href="kontak.html">Asuransi Kendaraan</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Jam Operasional</h4>
+            <ul class="hours">
+              <li><span>Senin – Jumat</span><strong>08.00 – 20.00</strong></li>
+              <li><span>Sabtu</span><strong>08.00 – 18.00</strong></li>
+              <li><span>Minggu</span><strong>09.00 – 16.00</strong></li>
+            </ul>
+            <p class="footer-contact">
+              Jl. Raya Automotive No. 88, Jakarta Selatan<br />
+              (021) 7500 1234
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 AutoPrime Dealer. Seluruh hak cipta dilindungi.</p>
+          <p>Syarat &amp; Ketentuan • Kebijakan Privasi</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

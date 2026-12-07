@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AutoPrime Dealer — jual beli mobil dan motor baru & bekas, promo tunai dan kredit, test drive gratis, serta diler terdekat di 24 kota." />
+    <title>AutoPrime Dealer — Beranda</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ================= HEADER / NAVBAR ================= -->
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="logo">
+          <span class="logo-mark" aria-hidden="true">A</span>
+          <span class="logo-text">Auto<strong>Prime</strong></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog</a></li>
+            <li><a href="kredit.html">Simulasi Kredit</a></li>
+            <li><a href="test-drive.html">Test Drive</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="kontak.html" class="btn btn-primary nav-cta">Minta Penawaran</a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <span class="eyebrow eyebrow--light">Promo Spesial Bulan Ini</span>
+            <h1 class="hero-title">Beli Mobil &amp; Motor Baru, <span>Proses Cepat</span> Harga Transparan</h1>
+            <p class="hero-sub">AutoPrime Dealer menghadirkan unit baru dan bekas berkualitas dengan garansi resmi, kredit ringan mulai DP 10%, dan layanan test drive gratis di 24 cabang.</p>
+
+            <div class="hero-actions">
+              <a href="katalog.html" class="btn btn-primary">Lihat Katalog</a>
+              <a href="test-drive.html" class="btn btn-ghost">Ajukan Test Drive</a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat"><strong>24</strong><span>Cabang Dealer</span></div>
+              <div class="hero-stat"><strong>1.200+</strong><span>Unit Terjual</span></div>
+              <div class="hero-stat"><strong>4.9/5</strong><span>Rating Pelanggan</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-card">
+              <div class="hero-card-img">
+                <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800&q=80" alt="Toyota Kijang Innova Zenix — MPV" data-hero loading="lazy" />
+                <span class="badge badge--baru hero-card-badge">Baru</span>
+              </div>
+              <div class="hero-card-body">
+                <p class="hero-card-eyebrow">Unit Unggulan</p>
+                <h3>Toyota Kijang Innova Zenix</h3>
+                <p class="hero-card-price">Rp 495.000.000</p>
+                <p class="hero-card-note">DP mulai 20% · Angsuran 9,4 jt/bulan · Tenor 60 bulan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUICK FILTER ================= -->
+      <section class="quick-filter-section">
+        <div class="container">
+          <form class="quick-filter" id="quickFilterForm" aria-label="Pencarian cepat kendaraan">
+            <div class="field">
+              <label for="qfJenis">Jenis Kendaraan</label>
+              <select id="qfJenis">
+                <option value="Semua">Semua Jenis</option>
+                <option value="Mobil">Mobil</option>
+                <option value="Motor">Motor</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qfKondisi">Kondisi</label>
+              <select id="qfKondisi">
+                <option value="Semua">Baru &amp; Bekas</option>
+                <option value="Baru">Baru</option>
+                <option value="Bekas">Bekas</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qfHarga">Rentang Harga</label>
+              <select id="qfHarga">
+                <option value="">Semua Harga</option>
+                <option value="150000000">Maks. Rp 150 juta</option>
+                <option value="250000000">Maks. Rp 250 juta</option>
+                <option value="400000000">Maks. Rp 400 juta</option>
+                <option value="600000000">Maks. Rp 600 juta</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Cari Unit</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= UNIT UNGGULAN ================= -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Featured Fleet</span>
+            <h2 class="section-title">Unit Unggulan Bulan Ini</h2>
+            <p class="section-sub">Pilihan kendaraan terlaris dengan harga terbaik dan stok siap kirim.</p>
+          </div>
+
+          <div class="grid-4">
+            <article class="unit-card">
+              <div class="unit-thumb">
+                <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800&q=80" alt="Toyota Avanza 1.5 G — MPV" loading="lazy" />
+                <span class="badge badge--promo">Promo</span>
+              </div>
+              <div class="unit-body">
+                <p class="unit-brand">Toyota • 2024</p>
+                <h3 class="unit-name">Toyota Avanza 1.5 G</h3>
+                <ul class="unit-specs">
+                  <li>Mobil</li>
+                  <li>Matik</li>
+                  <li>MPV</li>
+                </ul>
+                <p class="unit-price">Rp 265.000.000</p>
+                <p class="unit-price-note">Harga OTR • Jakarta</p>
+                <div class="unit-actions">
+                  <a href="#" class="btn btn-outline btn-sm">Detail Unit</a>
+                  <a href="kredit.html" class="btn btn-primary btn-sm">Simulasi Kredit</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="unit-card">
+              <div class="unit-thumb">
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80" alt="Honda HR-V 1.5 SE — SUV" loading="lazy" />
+                <span class="badge badge--baru">Baru</span>
+              </div>
+              <div class="unit-body">
+                <p class="unit-brand">Honda • 2024</p>
+                <h3 class="unit-name">Honda HR-V 1.5 SE</h3>
+                <ul class="unit-specs">
+                  <li>Mobil</li>
+                  <li>Matik</li>
+                  <li>SUV</li>
+                </ul>
+                <p class="unit-price">Rp 385.000.000</p>
+                <p class="unit-price-note">Harga OTR • Jakarta</p>
+                <div class="unit-actions">
+                  <a href="#" class="btn btn-outline btn-sm">Detail Unit</a>
+                  <a href="kredit.html" class="btn btn-primary btn-sm">Simulasi Kredit</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="unit-card">
+              <div class="unit-thumb">
+                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80" alt="Yamaha NMAX 155 — Skutik" loading="lazy" />
+                <span class="badge badge--promo">Promo</span>
+              </div>
+              <div class="unit-body">
+                <p class="unit-brand">Yamaha • 2024</p>
+                <h3 class="unit-name">Yamaha NMAX 155</h3>
+                <ul class="unit-specs">
+                  <li>Motor</li>
+                  <li>Matik</li>
+                  <li>Skutik</li>
+                </ul>
+                <p class="unit-price">Rp 32.500.000</p>
+                <p class="unit-price-note">Harga OTR • Jakarta</p>
+                <div class="unit-actions">
+                  <a href="#" class="btn btn-outline btn-sm">Detail Unit</a>
+                  <a href="kredit.html" class="btn btn-primary btn-sm">Simulasi Kredit</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="unit-card">
+              <div class="unit-thumb">
+                <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800&q=80" alt="Toyota Kijang Innova Zenix — MPV" loading="lazy" />
+                <span class="badge badge--baru">Baru</span>
+              </div>
+              <div class="unit-body">
+                <p class="unit-brand">Toyota • 2023</p>
+                <h3 class="unit-name">Toyota Kijang Innova Zenix</h3>
+                <ul class="unit-specs">
+                  <li>Mobil</li>
+                  <li>Matik</li>
+                  <li>MPV</li>
+                </ul>
+                <p class="unit-price">Rp 495.000.000</p>
+                <p class="unit-price-note">Harga OTR • Jakarta</p>
+                <div class="unit-actions">
+                  <a href="#" class="btn btn-outline btn-sm">Detail Unit</a>
+                  <a href="kredit.html" class="btn btn-primary btn-sm">Simulasi Kredit</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-cta">
+            <a href="katalog.html" class="btn btn-outline">Lihat Semua Unit</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= KEUNGGULAN ================= -->
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Why AutoPrime</span>
+            <h2 class="section-title">Keunggulan Berbelanja di AutoPrime</h2>
+            <p class="section-sub">Kami menjaga setiap proses tetap mudah, aman, dan menguntungkan untuk Anda.</p>
+          </div>
+
+          <div class="grid-4">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v5.5c0 4.3-2.9 7.8-7 9.5-4.1-1.7-7-5.2-7-9.5V6l7-3z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Garansi Resmi</h3>
+              <p>Semua unit baru dilengkapi garansi pabrikan, unit bekas melalui inspeksi 120 titik.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </div>
+              <h3>Proses Kredit Cepat</h3>
+              <p>Persetujuan pembiayaan rata-rata 1x24 jam dengan 12 mitra leasing terpercaya.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="10" width="16" height="10" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>
+              </div>
+              <h3>Transaksi Aman</h3>
+              <p>Pembayaran melalui rekening resmi perusahaan dan didampingi sales bersertifikat.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a4 4 0 0 0 5 5L21 10l-7 7-3 3-3-3 3-3 7-7-1.3-1.3z" />
+                  <path d="M6 18l-2 2" />
+                </svg>
+              </div>
+              <h3>Service Gratis</h3>
+              <p>Gratis jasa servis dan ganti oli hingga 4 kali untuk setiap pembelian unit baru.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CTA BAND ================= -->
+      <section class="cta-band">
+        <div class="container cta-band-inner">
+          <div>
+            <h2>Siap memiliki kendaraan impian?</h2>
+            <p>Konsultasi gratis dengan sales kami dan dapatkan penawaran terbaik hari ini.</p>
+          </div>
+          <div class="cta-band-actions">
+            <a href="kontak.html" class="btn btn-primary">Minta Penawaran</a>
+            <a href="kredit.html" class="btn btn-light">Hitung Kredit</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <span class="logo-mark" aria-hidden="true">A</span>
+              <span class="logo-text">Auto<strong>Prime</strong></span>
+            </a>
+            <p class="footer-text">Dealer resmi mobil &amp; motor baru dan bekas. Melayani pembelian tunai, kredit, tukar tambah, dan test drive di seluruh cabang kami.</p>
+            <div class="socials">
+              <a href="#" aria-label="Instagram">IG</a>
+              <a href="#" aria-label="Facebook">FB</a>
+              <a href="#" aria-label="YouTube">YT</a>
+              <a href="#" aria-label="TikTok">TT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="katalog.html">Katalog Kendaraan</a></li>
+              <li><a href="kredit.html">Simulasi Kredit</a></li>
+              <li><a href="test-drive.html">Jadwal Test Drive</a></li>
+              <li><a href="kontak.html">Kontak &amp; Dealer</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Layanan</h4>
+            <ul>
+              <li><a href="kredit.html">Kredit &amp; Leasing</a></li>
+              <li><a href="kontak.html">Tukar Tambah</a></li>
+              <li><a href="kontak.html">Purna Jual</a></li>
+              <li><a href="kontak.html">Asuransi Kendaraan</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Jam Operasional</h4>
+            <ul class="hours">
+              <li><span>Senin – Jumat</span><strong>08.00 – 20.00</strong></li>
+              <li><span>Sabtu</span><strong>08.00 – 18.00</strong></li>
+              <li><span>Minggu</span><strong>09.00 – 16.00</strong></li>
+            </ul>
+            <p class="footer-contact">
+              Jl. Raya Automotive No. 88, Jakarta Selatan<br />
+              (021) 7500 1234
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 AutoPrime Dealer. Seluruh hak cipta dilindungi.</p>
+          <p>Syarat &amp; Ketentuan • Kebijakan Privasi</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

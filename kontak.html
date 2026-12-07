@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hubungi AutoPrime Dealer, temukan lokasi diler terdekat, dan baca pertanyaan umum seputar garansi serta pembayaran." />
+    <title>Kontak &amp; Dealer — AutoPrime Dealer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ================= HEADER / NAVBAR ================= -->
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="logo">
+          <span class="logo-mark" aria-hidden="true">A</span>
+          <span class="logo-text">Auto<strong>Prime</strong></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog</a></li>
+            <li><a href="kredit.html">Simulasi Kredit</a></li>
+            <li><a href="test-drive.html">Test Drive</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="kontak.html" class="btn btn-primary nav-cta">Minta Penawaran</a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= PAGE HEAD ================= -->
+      <section class="page-head">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>Kontak</span></nav>
+          <h1>Kontak &amp; Diler Terdekat</h1>
+          <p>Cari cabang AutoPrime di kota Anda, hubungi tim kami, atau temukan jawaban atas pertanyaan umum seputar pembelian dan pembiayaan.</p>
+        </div>
+      </section>
+
+      <!-- ================= DEALER LOCATOR ================= -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head section-head--left">
+            <span class="eyebrow">Dealer Locator</span>
+            <h2 class="section-title">Temukan Diler Terdekat</h2>
+            <p class="section-sub">Ketik nama kota atau wilayah untuk memfilter daftar cabang.</p>
+          </div>
+
+          <div class="dealer-search">
+            <input type="search" id="dealerSearch" placeholder="Cari kota atau wilayah, contoh: Jakarta, Bandung..." aria-label="Cari kota diler" />
+          </div>
+
+          <div class="grid-3" id="dealerList"></div>
+        </div>
+      </section>
+
+      <!-- ================= FORM KONTAK + FAQ ================= -->
+      <section class="section section--alt">
+        <div class="container split-layout">
+          <!-- ---------- FORM KONTAK ---------- -->
+          <div class="panel">
+            <h2 class="panel-title">Kirim Pesan</h2>
+            <p class="panel-sub">Tim kami akan merespons pesan Anda maksimal 1x24 jam kerja.</p>
+
+            <form data-validate novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="ctNama">Nama Lengkap</label>
+                  <input type="text" id="ctNama" name="nama" placeholder="Contoh: Budi Santoso" required />
+                </div>
+
+                <div class="field">
+                  <label for="ctEmail">Email</label>
+                  <input type="email" id="ctEmail" name="email" placeholder="nama@email.com" required />
+                </div>
+
+                <div class="field field--full">
+                  <label for="ctSubjek">Subjek</label>
+                  <input type="text" id="ctSubjek" name="subjek" placeholder="Contoh: Penawaran Toyota Avanza" required />
+                </div>
+
+                <div class="field field--full">
+                  <label for="ctPesan">Pesan</label>
+                  <textarea id="ctPesan" name="pesan" placeholder="Tuliskan pertanyaan atau kebutuhan Anda..." required></textarea>
+                </div>
+
+                <div class="field field--full">
+                  <button type="submit" class="btn btn-primary btn-block">Kirim Pesan</button>
+                </div>
+              </div>
+              <p class="form-message" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- ---------- FAQ AKORDEON ---------- -->
+          <div class="panel">
+            <h2 class="panel-title">Pertanyaan Umum (FAQ)</h2>
+            <p class="panel-sub">Klik pertanyaan untuk melihat jawabannya.</p>
+
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">Apakah semua unit baru bergaransi resmi?</button>
+                <div class="faq-answer">
+                  <p>Ya. Semua unit baru yang dijual AutoPrime Dealer dilengkapi garansi resmi pabrikan. Untuk unit bekas, kami memberikan garansi mesin dan transmisi terbatas setelah lolos inspeksi 120 titik.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">Bagaimana proses pengurusan STNK dan BPKB?</button>
+                <div class="faq-answer">
+                  <p>Tim administrasi kami akan membantu proses balik nama, penerbitan STNK, dan BPKB melalui Samsat rekanan. Estimasi waktu 7–14 hari kerja setelah dokumen lengkap dan pembayaran diterima.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">Metode pembayaran apa saja yang diterima?</button>
+                <div class="faq-answer">
+                  <p>Kami menerima pembayaran tunai melalui transfer bank ke rekening resmi perusahaan, kredit melalui 12 mitra leasing, serta tukar tambah (trade-in) untuk unit tertentu.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">Apakah bisa melakukan test drive sebelum membeli?</button>
+                <div class="faq-answer">
+                  <p>Bisa. Silakan ajukan jadwal melalui halaman Test Drive. Test drive gratis tersedia di seluruh cabang dengan syarat memiliki SIM aktif dan usia minimal 21 tahun.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <span class="logo-mark" aria-hidden="true">A</span>
+              <span class="logo-text">Auto<strong>Prime</strong></span>
+            </a>
+            <p class="footer-text">Dealer resmi mobil &amp; motor baru dan bekas. Melayani pembelian tunai, kredit, tukar tambah, dan test drive di seluruh cabang kami.</p>
+            <div class="socials">
+              <a href="#" aria-label="Instagram">IG</a>
+              <a href="#" aria-label="Facebook">FB</a>
+              <a href="#" aria-label="YouTube">YT</a>
+              <a href="#" aria-label="TikTok">TT</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="katalog.html">Katalog Kendaraan</a></li>
+              <li><a href="kredit.html">Simulasi Kredit</a></li>
+              <li><a href="test-drive.html">Jadwal Test Drive</a></li>
+              <li><a href="kontak.html">Kontak &amp; Dealer</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Layanan</h4>
+            <ul>
+              <li><a href="kredit.html">Kredit &amp; Leasing</a></li>
+              <li><a href="kontak.html">Tukar Tambah</a></li>
+              <li><a href="kontak.html">Purna Jual</a></li>
+              <li><a href="kontak.html">Asuransi Kendaraan</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Jam Operasional</h4>
+            <ul class="hours">
+              <li><span>Senin – Jumat</span><strong>08.00 – 20.00</strong></li>
+              <li><span>Sabtu</span><strong>08.00 – 18.00</strong></li>
+              <li><span>Minggu</span><strong>09.00 – 16.00</strong></li>
+            </ul>
+            <p class="footer-contact">
+              Jl. Raya Automotive No. 88, Jakarta Selatan<br />
+              (021) 7500 1234
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 AutoPrime Dealer. Seluruh hak cipta dilindungi.</p>
+          <p>Syarat &amp; Ketentuan • Kebijakan Privasi</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
